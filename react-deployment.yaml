@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-react-dpl
+  # namespace: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-react-app
+  template:
+    metadata:
+      labels:
+        app: my-react-app
+    spec:
+      containers:
+        - name: my-react-app
+          image: chanchhayy/reactjs-sonar-webhook:v1.0.3
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-react-service
+  # namespace: myapp
+spec:
+  type: ClusterIP
+  selector:
+    app: my-react-dpl
+  ports:
+    - port: 80
+      targetPort: 80
